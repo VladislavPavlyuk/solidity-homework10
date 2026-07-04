@@ -1,0 +1,10 @@
+{
+  "contracts/Ownable.sol": {
+    "__sources__": {
+      "contracts/Ownable.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.30; \n\n// абстрактний контракт Ownable, який реалізує механізм власника контракту\nabstract contract Ownable {\n    // 1. Змінна owner, у якій зберігається адреса власника контракту\n    address public owner;\n    \n    // 2. Подія OwnerChanged, яка викликається при зміні власника\n    event OwnerChanged(address indexed oldOwner, address indexed newOwner);\n    \n    // 3. Конструктор, який виконується ОДИН раз під час деплою контракту\n    constructor() {\n        // автоматично встановлює власником адресу, що виконала деплой контракту (msg.sender)\n        owner = msg.sender;\n        // викликає подію OwnerChanged, передаючи попередню адресу address(0) та нового власника\n        emit OwnerChanged(address(0), msg.sender);\n    }\n    \n    // 4. Модифікатор onlyOwner, який дозволяє виконувати певні функції лише власнику контракту\n    modifier onlyOwner() {      \n        require(msg.sender == owner, \"Not an owner\");\n        _; // продовжити виконання тіла самої функції\n    }\n    \n    // 5. Функцію changeOwner(address newOwner), яка:\n    function changeOwner(address newOwner) external onlyOwner {        \n        require(newOwner != address(0), \"Zero address\"); // не дозволяє встановлювати нульову адресу        \n        emit OwnerChanged(owner, newOwner); // змінює власника\n        owner = newOwner; // викликає подію про зміну власника\n    }\n    \n    // 6. Додатковf функцію sender(), яка повертає адресу msg.sender\n    function sender() external view returns(address) {\n        return msg.sender;\n    }\n}",
+        "file": "contracts/Ownable.sol"
+      }
+    }
+  }
+}
